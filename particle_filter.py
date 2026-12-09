@@ -16,7 +16,7 @@ class particle_filter:
 
 
     def __init__(self, map_utilities, num_particles=500, init_pose=None, init_std=[0.20, 0.20, 0.15],
-                 alpha_trans=0.10, alpha_rot=0.10 , alpha_rot_to_trans=0.02, alpha_trans_to_rot=0.05, # change alpha rot back to 0.10
+                 alpha_trans=0.10, alpha_rot=1.50, alpha_rot_to_trans=0.02, alpha_trans_to_rot=0.05, 
                  z_hit=0.90, z_rand=0.10, likelihood_power=1.0, obstacle_log_penalty=10.0,
                  resample_neff_ratio=0.5, random_particle_ratio=0.0,
                  global_candidates=200000, free_clearance=0.125):

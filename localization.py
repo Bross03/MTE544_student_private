@@ -30,8 +30,8 @@ odom_qos=QoSProfile(reliability=2, durability=2, history=1, depth=10)
 
 class localization(Node):
     
-    def __init__(self, type, loggerName="robotPose_particle_b_num_particles_3.csv", loggerHeaders=["pf_x", "pf_y", "pf_th", "n_eff", "stamp"],
-                 init_pose=[-3.5, -3.0, 1.5708], num_particles=3):
+    def __init__(self, type, loggerName="robotPose_particle_b_LPH_rot_150.csv", loggerHeaders=["pf_x", "pf_y", "pf_th", "n_eff", "stamp"],
+                 init_pose=[-3.5, -3.0, 1.5708], num_particles=500):
 
         super().__init__("localizer")
         
