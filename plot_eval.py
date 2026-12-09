@@ -144,18 +144,55 @@ def plot_compare(files, labels, save):
         fig.savefig("compare_errors.png", dpi=150)
         print("saved compare_errors.png")
 
+def plot_compare_traj(files, labels, save, goal=None):
+    labels=labels if labels else [os.path.splitext(os.path.basename(f))[0] for f in files]
+    rclpy.init()
+    m_utilites=mapManipulator("arena.yaml")
+    allObstacles=np.array(m_utilites.getAllObstacles())
+    rclpy.try_shutdown()
+    fig, ax = plt.subplots(figsize=(8, 6.5))
+    ax.plot(allObstacles[:, 0], allObstacles[:, 1], ".", color="0.6", ms=2)
+    colors=["tab:red", "tab:blue", "tab:green", "tab:purple"]
+    for i, (fname, label) in enumerate(zip(files, labels)):
+        d=load(fname)
+        c=colors[i % len(colors)]
+        ax.plot(d["gt_x"], d["gt_y"], "-", color=c, lw=2.5, alpha=0.5, label=f"{label}: ground truth (actual path)")
+        ax.plot(d["loc_x"], d["loc_y"], ":", color=c, lw=2, label=f"{label}: estimate")
+        ax.plot(d["gt_x"][-1], d["gt_y"][-1], "o", color=c, ms=7, mfc="white", mew=2, label=f"{label}: actual stop")
+        if i == 0:
+            ax.plot(d["gt_x"][0], d["gt_y"][0], "ks", ms=8, label="start")
+    if goal:
+            ax.plot(goal[0], goal[1], "x", color="red", ms=9, mew=2, label="goal")
+    pad=0.3
+    ax.set_xlim(allObstacles[:, 0].min() - pad, allObstacles[:, 0].max() + pad)
+    ax.set_ylim(allObstacles[:, 1].min() - pad, allObstacles[:, 1].max() + pad)
+    ax.set_aspect("equal")
+    ax.set_xlabel("x [m]")
+    ax.set_ylabel("y [m]")
+    ax.legend(loc="lower center", bbox_to_anchor=(0.5, 1.01), ncol=3, fontsize=8, framealpha=0.95)
+    fig.tight_layout()
+    if save:
+        name="_vs_".join(os.path.splitext(os.path.basename(f))[0] for f in files)
+        fig.savefig(f"compare_traj_{name}.png", dpi=150)
+        print(f"saved compare_traj_{name}.png")
+
+
 
 if __name__=="__main__":
     argParser=argparse.ArgumentParser(description="plots for the evaluation")
     argParser.add_argument("file", nargs="*", default=["eval.csv"])
     argParser.add_argument("--labels", nargs="+", help="legend names for the files (with several files)")
+    argParser.add_argument("--traj", action="store_true")
+    argParser.add_argument("--goal", nargs=2, type=float)
     argParser.add_argument("--pid", action="store_true", help="also plot linear.csv and angular.csv")
     argParser.add_argument("--save", action="store_true", help="save PNGs instead of showing windows")
     args=argParser.parse_args()
 
     if args.save:
         plt.switch_backend("Agg")
-    if len(args.file) > 1:
+    if len(args.file) > 1 and args.traj:
+        plot_compare_traj(args.file, args.labels, args.save, args.goal)
+    elif len(args.file) > 1:
         plot_compare(args.file, args.labels, args.save)
     else:
         plot_errors(args.file[0], args.save)
