@@ -126,17 +126,39 @@ def plot_pid(save):
         print("saved pid.png")
 
 
+def plot_compare(files, labels, save):
+    labels=labels if labels else [os.path.splitext(os.path.basename(f))[0] for f in files]
+    fig, ax = plt.subplots(figsize=(8, 4))
+    for i, (fname, label) in enumerate(zip(files, labels)):
+        d=load(fname)
+        t=d["stamp"] - d["stamp"][0]
+        e_loc=np.hypot(d["loc_x"] - d["gt_x"], d["loc_y"] - d["gt_y"])
+        print(f"{label}: mean {e_loc.mean():.3f} m, max {e_loc.max():.3f} m")
+        ax.plot(t, e_loc, lw=1.2, label=label)
+    ax.set_xlabel("time [s]")
+    ax.set_ylabel("position error [m]")
+    ax.grid(True)
+    ax.legend()
+    fig.tight_layout()
+    if save:
+        fig.savefig("compare_errors.png", dpi=150)
+        print("saved compare_errors.png")
+
 
 if __name__=="__main__":
     argParser=argparse.ArgumentParser(description="plots for the evaluation")
-    argParser.add_argument("file", nargs="?", default="eval.csv")
+    argParser.add_argument("file", nargs="*", default=["eval.csv"])
+    argParser.add_argument("--labels", nargs="+", help="legend names for the files (with several files)")
     argParser.add_argument("--pid", action="store_true", help="also plot linear.csv and angular.csv")
     argParser.add_argument("--save", action="store_true", help="save PNGs instead of showing windows")
     args=argParser.parse_args()
 
     if args.save:
         plt.switch_backend("Agg")
-    plot_errors(args.file, args.save)
+    if len(args.file) > 1:
+        plot_compare(args.file, args.labels, args.save)
+    else:
+        plot_errors(args.file[0], args.save)
     if args.pid:
         plot_pid(args.save)
     if not args.save:

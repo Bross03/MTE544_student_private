@@ -30,8 +30,8 @@ odom_qos=QoSProfile(reliability=2, durability=2, history=1, depth=10)
 
 class localization(Node):
     
-    def __init__(self, type, loggerName="robotPose_particle_b_50_particles.csv", loggerHeaders=["pf_x", "pf_y", "pf_th", "n_eff", "stamp"],
-                 init_pose=[-3.5, -3.0, 1.5708], num_particles=50):
+    def __init__(self, type, loggerName="robotPose_particle_b_laser_sig_50.csv", loggerHeaders=["pf_x", "pf_y", "pf_th", "n_eff", "stamp"],
+                 init_pose=[-3.5, -3.0, 1.5708], num_particles=500):
 
         super().__init__("localizer")
         
@@ -54,7 +54,7 @@ class localization(Node):
     def initParticleFilter(self, init_pose, num_particles):
 
         # the particle filter (particle_filter.py) on the likelihood field of the map
-        m_utilites=mapManipulator("arena.yaml", laser_sig=0.1)
+        m_utilites=mapManipulator("arena.yaml", laser_sig=0.5)
         self.pf=particle_filter(m_utilites, num_particles=num_particles, init_pose=init_pose)
 
         # it runs after the robot moved 3 cm or turned 0.05 rad
