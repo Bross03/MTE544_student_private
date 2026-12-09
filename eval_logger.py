@@ -25,7 +25,7 @@ def xyth(pose):
 #     python3 eval_logger.py      then      python3 plot_errors.py
 class eval_logger(Node):
 
-    def __init__(self, filename="eval.csv", rate=10.0):
+    def __init__(self, filename="eval_particle_b_num_particles_3.csv", rate=10.0):
 
         super().__init__("eval_logger", parameter_overrides=[Parameter("use_sim_time", value=True)])
 

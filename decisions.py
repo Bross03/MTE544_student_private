@@ -45,7 +45,7 @@ class decision_maker(Node):
 
         self.localizer=localization(particleFilter)
 
-        self.kinematics=mecanum_kinematics(wheel_radius=0.05, lx=0.10, ly=0.10, max_wheel_speed=12.0)
+        self.kinematics=mecanum_kinematics(wheel_radius=0.05, lx=0.10, ly=0.10, max_wheel_speed=6.0)
         
         if motion_type==POINT_PLANNER:
             self.controller=controller(klp=0.2, klv=0.5, kap=0.8, kav=0.6)      
