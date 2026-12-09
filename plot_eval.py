@@ -86,10 +86,16 @@ def plot_errors(filename, save):
     ax2.grid(True)
     fig2.tight_layout()
 
+    # if save:
+    #     fig1.savefig("trajectories.png", dpi=120)
+    #     fig2.savefig("errors.png", dpi=120)
+    #     print("saved trajectories.png, errors.png")
+
     if save:
-        fig1.savefig("trajectories.png", dpi=120)
-        fig2.savefig("errors.png", dpi=120)
-        print("saved trajectories.png, errors.png")
+        name=os.path.splitext(os.path.basename(filename))[0]
+        fig1.savefig(f"trajectory_{name}.png", dpi=120)
+        fig2.savefig(f"errors_{name}.png", dpi=120)
+        print(f"saved trajectory_{name}.png, errors_{name}.png")
 
 
 
