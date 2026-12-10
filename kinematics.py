@@ -28,8 +28,10 @@ class mecanum_kinematics:
                      [1, 1, self.ly + self.lx],
                      [1, 1, -self.ly -self.lx],
                      [1, -1, self.ly + self.lx]])
-        # velocities in a vecor form
+        # velocities in a vector form
         v = np.array([vx, vy, w])
+
+        # wheel speeds are 1/r * G * vector, this converts desired robot motion to wheel speed
         u = (1/self.r) * G @ v
         return u
 
